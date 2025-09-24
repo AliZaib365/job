@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<<<<<<< HEAD
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Advanced Dashboard</title>
@@ -1297,5 +1298,1258 @@
       });
     });
   </script>
+=======
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Companies Job Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #93c5fd;
+            --secondary: #6366f1;
+            --accent: #4f46e5;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --border: #e5e7eb;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --radius-lg: 16px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg-light);
+            min-height: 100vh;
+            padding: 16px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 40px 24px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: var(--radius-lg);
+            color: white;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            transform: rotate(30deg);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 400;
+            position: relative;
+        }
+        
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0 48px;
+        }
+        
+        .search-box {
+            display: flex;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: var(--shadow-lg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+        }
+        
+        .search-box:focus-within {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 18px 24px;
+            border: none;
+            font-size: 1.1rem;
+            background: transparent;
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+        }
+        
+        .search-button {
+            padding: 0 24px;
+            background: transparent;
+            color: var(--primary);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .search-button:hover {
+            color: var(--primary-dark);
+        }
+        
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+        
+        .company-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid var(--border);
+        }
+        
+        .company-card:nth-child(1) { animation-delay: 0.1s; }
+        .company-card:nth-child(2) { animation-delay: 0.2s; }
+        .company-card:nth-child(3) { animation-delay: 0.3s; }
+        .company-card:nth-child(4) { animation-delay: 0.4s; }
+        .company-card:nth-child(5) { animation-delay: 0.5s; }
+        .company-card:nth-child(6) { animation-delay: 0.6s; }
+        
+        .company-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        
+        .company-header {
+            padding: 32px 32px 24px;
+            text-align: center;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            position: relative;
+        }
+        
+        .company-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            background: var(--bg-white);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .company-card:hover .company-logo {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .company-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        
+        .company-industry {
+            color: var(--text-light);
+            font-weight: 500;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .company-stats {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin: 16px 0;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+        
+        .company-body {
+            padding: 24px 32px 32px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        
+        .company-description {
+            color: var(--text-light);
+            margin-bottom: 24px;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+        
+        .view-details-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .view-details-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin: 48px 0;
+            gap: 12px;
+        }
+        
+        .pagination-button {
+            padding: 12px 20px;
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .pagination-button:hover {
+            background: #f8fafc;
+            border-color: var(--primary-light);
+        }
+        
+        .pagination-button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .modal-content {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(30px) scale(0.98);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+        
+        .modal.show .modal-content {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        
+        .modal-header {
+            padding: 32px 32px 24px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            display: flex;
+            align-items: center;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            position: relative;
+        }
+        
+        .modal-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 14px;
+            background: var(--bg-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            box-shadow: var(--shadow);
+            margin-right: 20px;
+        }
+        
+        .modal-title {
+            flex: 1;
+        }
+        
+        .modal-company-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+        
+        .modal-company-industry {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .close-button {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+            align-self: flex-start;
+            transition: var(--transition);
+        }
+        
+        .close-button:hover {
+            color: var(--primary);
+        }
+        
+        .modal-body {
+            padding: 32px;
+        }
+        
+        .modal-section {
+            margin-bottom: 32px;
+        }
+        
+        .modal-section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text);
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+        
+        .modal-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .company-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: var(--bg-light);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+        
+        .detail-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .detail-icon {
+            width: 40px;
+            height: 40px;
+            background: #eff6ff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .detail-item:hover .detail-icon {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .detail-text {
+            flex: 1;
+        }
+        
+        .detail-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .vacancies-list {
+            display: grid;
+            gap: 16px;
+        }
+        
+        .vacancy-item {
+            background: var(--bg-light);
+            border-radius: var(--radius);
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+        
+        .vacancy-item:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow);
+        }
+        
+        .vacancy-info {
+            flex: 1;
+        }
+        
+        .vacancy-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        
+        .vacancy-meta {
+            display: flex;
+            gap: 16px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+        
+        .vacancy-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .vacancy-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .apply-btn {
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .apply-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .save-btn {
+            padding: 10px 12px;
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .save-btn:hover {
+            background: #f8fafc;
+            color: var(--primary);
+            border-color: var(--primary-light);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-light);
+            margin-top: 60px;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Loading animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            grid-column: 1 / -1;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* No results message */
+        .no-results {
+            text-align: center;
+            padding: 60px 40px;
+            grid-column: 1 / -1;
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .no-results i {
+            font-size: 3.5rem;
+            color: #e5e7eb;
+            margin-bottom: 20px;
+        }
+        
+        .no-results h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--text-light);
+        }
+        
+        .no-results p {
+            color: var(--text-light);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .companies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 24px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 32px 20px;
+                margin-bottom: 32px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .companies-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .company-header {
+                padding: 24px 24px 20px;
+            }
+            
+            .company-body {
+                padding: 20px 24px 24px;
+            }
+            
+            .modal-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 24px 24px 20px;
+            }
+            
+            .modal-logo {
+                margin-right: 0;
+                margin-bottom: 16px;
+            }
+            
+            .modal-body {
+                padding: 24px;
+            }
+            
+            .company-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .vacancy-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            
+            .vacancy-actions {
+                align-self: stretch;
+                justify-content: flex-end;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+            
+            header {
+                padding: 24px 16px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .search-input {
+                padding: 16px 20px;
+            }
+            
+            .company-stats {
+                gap: 24px;
+            }
+            
+            .vacancy-meta {
+                flex-direction: column;
+                gap: 8px;
+            }   
+            
+            .vacancy-actions {
+                flex-direction: column;
+            }
+            
+            .apply-btn, .save-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-building"></i> Companies Job Portal</h1>
+            <p class="subtitle">Discover companies and their available job opportunities</p>
+        </header>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="Search for companies...">
+                <button class="search-button"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        
+        <div class="companies-grid" id="companies-container">
+            <!-- Companies will be loaded here by JavaScript -->
+        </div>
+        
+        <div class="pagination" id="pagination-container">
+            <!-- Pagination buttons will be loaded here by JavaScript -->
+        </div>
+        
+        <div class="modal" id="company-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-logo" id="modal-logo">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="modal-title">
+                        <h2 class="modal-company-name" id="modal-company-name">Company Name</h2>
+                        <p class="modal-company-industry" id="modal-company-industry">Industry</p>
+                    </div>
+                    <button class="close-button" id="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-section">
+                        <h3 class="modal-section-title">Company Details</h3>
+                        <div class="company-details" id="company-details">
+                            <!-- Company details will be loaded here by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3 class="modal-section-title">Open Vacancies</h3>
+                        <div class="vacancies-list" id="vacancies-list">
+                            <!-- Vacancies will be loaded here by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 Companies Job Portal. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Dummy data for companies
+        const companies = [
+            {
+                id: 1,
+                name: "TechNova Solutions",
+                industry: "Information Technology",
+                description: "Leading provider of innovative software solutions for businesses worldwide. We specialize in AI-driven applications and cloud computing.",
+                logo: "TN",
+                employees: "500-1000",
+                location: "San Francisco, CA",
+                founded: "2010",
+                website: "technova.example.com",
+                vacancies: [
+                    { id: 1, title: "Senior Frontend Developer", type: "Full-time", department: "Engineering", experience: "5+ years" },
+                    { id: 2, title: "DevOps Engineer", type: "Full-time", department: "Operations", experience: "3+ years" },
+                    { id: 3, title: "UX/UI Designer", type: "Part-time", department: "Design", experience: "4+ years" }
+                ]
+            },
+            {
+                id: 2,
+                name: "GreenLeaf Organics",
+                industry: "Food & Agriculture",
+                description: "Sustainable organic food production and distribution. Committed to environmentally friendly practices and healthy living.",
+                logo: "GL",
+                employees: "200-500",
+                location: "Portland, OR",
+                founded: "2005",
+                website: "greenleaf.example.com",
+                vacancies: [
+                    { id: 1, title: "Supply Chain Manager", type: "Full-time", department: "Operations", experience: "7+ years" },
+                    { id: 2, title: "Organic Farming Specialist", type: "Full-time", department: "Production", experience: "3+ years" }
+                ]
+            },
+            {
+                id: 3,
+                name: "MediCare Plus",
+                industry: "Healthcare",
+                description: "Healthcare provider focused on innovative patient care and medical technology. Serving communities across the nation.",
+                logo: "MC",
+                employees: "1000-5000",
+                location: "Chicago, IL",
+                founded: "1998",
+                website: "medicareplus.example.com",
+                vacancies: [
+                    { id: 1, title: "Registered Nurse", type: "Full-time", department: "Medical", experience: "2+ years" },
+                    { id: 2, title: "Medical Billing Specialist", type: "Full-time", department: "Administration", experience: "3+ years" },
+                    { id: 3, title: "Pharmacy Technician", type: "Part-time", department: "Pharmacy", experience: "1+ years" }
+                ]
+            },
+            {
+                id: 4,
+                name: "EduFuture Academy",
+                industry: "Education",
+                description: "Online education platform providing courses and certifications for professional development and career advancement.",
+                logo: "EA",
+                employees: "100-200",
+                location: "Austin, TX",
+                founded: "2015",
+                website: "edufuture.example.com",
+                vacancies: [
+                    { id: 1, title: "Curriculum Developer", type: "Full-time", department: "Education", experience: "4+ years" },
+                    { id: 2, title: "Online Instructor - Data Science", type: "Contract", department: "Education", experience: "5+ years" }
+                ]
+            },
+            {
+                id: 5,
+                name: "FinSecure Group",
+                industry: "Financial Services",
+                description: "Providing comprehensive financial planning and investment management services to individuals and businesses.",
+                logo: "FS",
+                employees: "300-600",
+                location: "New York, NY",
+                founded: "2008",
+                website: "finsecure.example.com",
+                vacancies: [
+                    { id: 1, title: "Financial Analyst", type: "Full-time", department: "Analysis", experience: "3+ years" },
+                    { id: 2, title: "Investment Advisor", type: "Full-time", department: "Advisory", experience: "5+ years" },
+                    { id: 3, title: "Risk Management Specialist", type: "Full-time", department: "Compliance", experience: "4+ years" }
+                ]
+            },
+            {
+                id: 6,
+                name: "BuildRight Construction",
+                industry: "Construction",
+                description: "Commercial and residential construction services with a focus on sustainable building practices and innovative design.",
+                logo: "BC",
+                employees: "400-800",
+                location: "Denver, CO",
+                founded: "2003",
+                website: "buildright.example.com",
+                vacancies: [
+                    { id: 1, title: "Project Manager", type: "Full-time", department: "Management", experience: "8+ years" },
+                    { id: 2, title: "Site Engineer", type: "Full-time", department: "Engineering", experience: "4+ years" }
+                ]
+            },
+            {
+                id: 7,
+                name: "MarketSphere",
+                industry: "Marketing & Advertising",
+                description: "Full-service digital marketing agency helping brands grow through data-driven strategies and creative campaigns.",
+                logo: "MS",
+                employees: "150-300",
+                location: "Los Angeles, CA",
+                founded: "2012",
+                website: "marketsphere.example.com",
+                vacancies: [
+                    { id: 1, title: "Digital Marketing Specialist", type: "Full-time", department: "Marketing", experience: "3+ years" },
+                    { id: 2, title: "Content Strategist", type: "Full-time", department: "Content", experience: "4+ years" },
+                    { id: 3, title: "Social Media Manager", type: "Full-time", department: "Social Media", experience: "3+ years" }
+                ]
+            },
+            {
+                id: 8,
+                name: "LogiChain Solutions",
+                industry: "Logistics",
+                description: "Supply chain and logistics management company leveraging technology to optimize transportation and distribution.",
+                logo: "LC",
+                employees: "700-1200",
+                location: "Atlanta, GA",
+                founded: "2007",
+                website: "logichain.example.com",
+                vacancies: [
+                    { id: 1, title: "Logistics Coordinator", type: "Full-time", department: "Operations", experience: "2+ years" },
+                    { id: 2, title: "Supply Chain Analyst", type: "Full-time", department: "Analysis", experience: "3+ years" }
+                ]
+            }
+        ];
+
+        // Pagination variables
+        const companiesPerPage = 6;
+        let currentPage = 1;
+        
+        // DOM elements
+        const companiesContainer = document.getElementById('companies-container');
+        const paginationContainer = document.getElementById('pagination-container');
+        const modal = document.getElementById('company-modal');
+        const closeModalButton = document.getElementById('close-modal');
+        
+        // Display companies based on current page
+        function displayCompanies() {
+            companiesContainer.innerHTML = '';
+            
+            const startIndex = (currentPage - 1) * companiesPerPage;
+            const endIndex = startIndex + companiesPerPage;
+            const companiesToShow = companies.slice(startIndex, endIndex);
+            
+            if (companiesToShow.length === 0) {
+                companiesContainer.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>No companies found</h3>
+                        <p>Try adjusting your search criteria</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            companiesToShow.forEach((company, index) => {
+                const companyCard = document.createElement('div');
+                companyCard.className = 'company-card';
+                companyCard.style.animationDelay = `${index * 0.1}s`;
+                companyCard.innerHTML = `
+                    <div class="company-header">
+                        <div class="company-logo">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3 class="company-name">${company.name}</h3>
+                        <p class="company-industry">${company.industry}</p>
+                        <div class="company-stats">
+                            <div class="stat">
+                                <div class="stat-value">${company.vacancies.length}</div>
+                                <div class="stat-label">Open Jobs</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${company.employees}</div>
+                                <div class="stat-label">Employees</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="company-body">
+                        <p class="company-description">${company.description}</p>
+                        <button class="view-details-btn" data-company-id="${company.id}">
+                            <i class="fas fa-eye"></i> View Details
+                        </button>
+                    </div>
+                `;
+                
+                companiesContainer.appendChild(companyCard);
+            });
+            
+            // Add event listeners to view details buttons
+            setTimeout(() => {
+                document.querySelectorAll('.view-details-btn').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const companyId = parseInt(button.getAttribute('data-company-id'));
+                        openModal(companyId);
+                    });
+                });
+            }, 300);
+            
+            updatePagination();
+        }
+        
+        // Update pagination buttons
+        function updatePagination() {
+            const totalPages = Math.ceil(companies.length / companiesPerPage);
+            paginationContainer.innerHTML = '';
+            
+            for (let i = 1; i <= totalPages; i++) {
+                const button = document.createElement('button');
+                button.className = `pagination-button ${i === currentPage ? 'active' : ''}`;
+                button.textContent = i;
+                button.addEventListener('click', () => {
+                    currentPage = i;
+                    displayCompanies();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+                
+                paginationContainer.appendChild(button);
+            }
+        }
+        
+        // Open modal with company details
+        function openModal(companyId) {
+            const company = companies.find(c => c.id === companyId);
+            if (!company) return;
+            
+            // Set company info in modal
+            document.getElementById('modal-company-name').textContent = company.name;
+            document.getElementById('modal-company-industry').textContent = company.industry;
+            
+            // Set company details
+            const detailsContainer = document.getElementById('company-details');
+            detailsContainer.innerHTML = `
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="detail-text">
+                        <div class="detail-label">Employees</div>
+                        <div class="detail-value">${company.employees}</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="detail-text">
+                        <div class="detail-label">Location</div>
+                        <div class="detail-value">${company.location}</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="detail-text">
+                        <div class="detail-label">Founded</div>
+                        <div class="detail-value">${company.founded}</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="detail-text">
+                        <div class="detail-label">Website</div>
+                        <div class="detail-value">${company.website}</div>
+                    </div>
+                </div>
+            `;
+            
+            // Set vacancies
+            const vacanciesContainer = document.getElementById('vacancies-list');
+            vacanciesContainer.innerHTML = '';
+            
+            company.vacancies.forEach(vacancy => {
+                const vacancyItem = document.createElement('div');
+                vacancyItem.className = 'vacancy-item';
+                vacancyItem.innerHTML = `
+                    <div class="vacancy-info">
+                        <h4 class="vacancy-title">${vacancy.title}</h4>
+                        <div class="vacancy-meta">
+                            <span><i class="fas fa-briefcase"></i> ${vacancy.type}</span>
+                            <span><i class="fas fa-building"></i> ${vacancy.department}</span>
+                            <span><i class="fas fa-star"></i> ${vacancy.experience}</span>
+                        </div>
+                    </div>
+                    <div class="vacancy-actions">
+                        <button class="apply-btn"><i class="fas fa-paper-plane"></i> Apply Now</button>
+                        <button class="save-btn"><i class="fas fa-bookmark"></i></button>
+                    </div>
+                `;
+                
+                vacanciesContainer.appendChild(vacancyItem);
+            });
+            
+            // Show modal with animation
+            modal.classList.add('show');
+            
+            // Add event listeners to apply and save buttons
+            setTimeout(() => {
+                document.querySelectorAll('.apply-btn').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const originalText = button.innerHTML;
+                        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Applying...';
+                        button.disabled = true;
+                        
+                        setTimeout(() => {
+                            button.innerHTML = '<i class="fas fa-check"></i> Applied!';
+                            button.style.background = '#10b981';
+                            
+                            setTimeout(() => {
+                                button.innerHTML = originalText;
+                                button.disabled = false;
+                                button.style.background = '';
+                            }, 2000);
+                        }, 1500);
+                    });
+                });
+                
+                document.querySelectorAll('.save-btn').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const icon = button.querySelector('i');
+                        
+                        if (icon.classList.contains('fa-bookmark')) {
+                            icon.classList.remove('fa-bookmark');
+                            icon.classList.add('fa-check');
+                            button.style.background = '#eff6ff';
+                            button.style.borderColor = '#bfdbfe';
+                            button.style.color = '#3b82f6';
+                        } else {
+                            icon.classList.remove('fa-check');
+                            icon.classList.add('fa-bookmark');
+                            button.style.background = '';
+                            button.style.borderColor = '';
+                            button.style.color = '';
+                        }
+                    });
+                });
+            }, 200);
+        }
+        
+        // Close modal
+        closeModalButton.addEventListener('click', () => {
+            modal.classList.remove('show');
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.classList.remove('show');
+            }
+        });
+        
+        // Search functionality
+        const searchInput = document.querySelector('.search-input');
+        let searchTimeout;
+        
+        searchInput.addEventListener('input', () => {
+            clearTimeout(searchTimeout);
+            
+            // Show loading animation
+            companiesContainer.innerHTML = `
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                </div>
+            `;
+            
+            searchTimeout = setTimeout(() => {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                
+                if (searchTerm === '') {
+                    currentPage = 1;
+                    displayCompanies();
+                    return;
+                }
+                
+                const filteredCompanies = companies.filter(company => 
+                    company.name.toLowerCase().includes(searchTerm) || 
+                    company.industry.toLowerCase().includes(searchTerm) ||
+                    company.description.toLowerCase().includes(searchTerm)
+                );
+                
+                // Display filtered companies
+                companiesContainer.innerHTML = '';
+                
+                if (filteredCompanies.length === 0) {
+                    companiesContainer.innerHTML = `
+                        <div class="no-results">
+                            <i class="fas fa-search"></i>
+                            <h3>No companies found</h3>
+                            <p>Try adjusting your search criteria</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                filteredCompanies.forEach((company, index) => {
+                    const companyCard = document.createElement('div');
+                    companyCard.className = 'company-card';
+                    companyCard.style.animationDelay = `${index * 0.1}s`;
+                    companyCard.innerHTML = `
+                        <div class="company-header">
+                            <div class="company-logo">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <h3 class="company-name">${company.name}</h3>
+                            <p class="company-industry">${company.industry}</p>
+                            <div class="company-stats">
+                                <div class="stat">
+                                    <div class="stat-value">${company.vacancies.length}</div>
+                                    <div class="stat-label">Open Jobs</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">${company.employees}</div>
+                                    <div class="stat-label">Employees</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="company-body">
+                            <p class="company-description">${company.description}</p>
+                            <button class="view-details-btn" data-company-id="${company.id}">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    `;
+                    
+                    companiesContainer.appendChild(companyCard);
+                });
+                
+                // Add event listeners to view details buttons
+                setTimeout(() => {
+                    document.querySelectorAll('.view-details-btn').forEach(button => {
+                        button.addEventListener('click', () => {
+                            const companyId = parseInt(button.getAttribute('data-company-id'));
+                            openModal(companyId);
+                        });
+                    });
+                }, 300);
+                
+                // Hide pagination when searching
+                paginationContainer.innerHTML = '';
+            }, 800);
+        });
+        
+        // Initial display
+        displayCompanies();
+    </script>
+>>>>>>> 11dfc6cf2415ea3f1e116b410f7de9b08d864ea2
 </body>
 </html>
