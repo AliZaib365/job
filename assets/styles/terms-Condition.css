@@ -8,7 +8,7 @@
     background-color: white;
     padding: 40px;
     border-radius: 8px;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
 }
 
 /* Typography */
@@ -52,7 +52,7 @@
     font-size: 1.3em;
 }
 
-.terms-section p, 
+.terms-section p,
 .terms-section li {
     margin-bottom: 15px;
     font-size: 1em;

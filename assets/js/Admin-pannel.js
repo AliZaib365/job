@@ -1,23 +1,23 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
   // Toggle Sidebar
   const toggleSidebar = document.getElementById('toggleSidebar');
   const sidebar = document.getElementById('sidebar');
   const main = document.getElementById('main');
   const sidebarOverlay = document.getElementById('sidebarOverlay');
   const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-  
+
   function toggleSidebarVisibility() {
     sidebar.classList.toggle('show');
     sidebarOverlay.classList.toggle('show');
     document.body.classList.toggle('sidebar-open');
   }
-  
+
   toggleSidebar.addEventListener('click', toggleSidebarVisibility);
   mobileMenuToggle.addEventListener('click', toggleSidebarVisibility);
   sidebarOverlay.addEventListener('click', toggleSidebarVisibility);
-  
+
   // Close sidebar when clicking outside on mobile
-  document.addEventListener('click', function(e) {
+  document.addEventListener('click', function (e) {
     if (window.innerWidth <= 992 && !sidebar.contains(e.target)) {
       if (sidebar.classList.contains('show')) {
         toggleSidebarVisibility();
@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Toggle Submenus
   document.querySelectorAll('.has-submenu').forEach(item => {
-    item.addEventListener('click', function(e) {
+    item.addEventListener('click', function (e) {
       if (e.target === this || e.target.classList.contains('fa-angle-down')) {
         this.classList.toggle('active');
       }
@@ -78,8 +78,8 @@ document.addEventListener('DOMContentLoaded', function() {
   // Profile dropdown
   const profileBtn = document.getElementById('profileDropdownBtn');
   const dropdown = document.getElementById('profileDropdown');
-  
-  profileBtn.addEventListener('click', function(e) {
+
+  profileBtn.addEventListener('click', function (e) {
     e.stopPropagation();
     dropdown.classList.toggle('show');
   });
@@ -87,35 +87,35 @@ document.addEventListener('DOMContentLoaded', function() {
   // Notification popup
   const notifIcon = document.getElementById('notificationIcon');
   const notifPopup = document.getElementById('notificationPopup');
-  
-  notifIcon.addEventListener('click', function(e) {
+
+  notifIcon.addEventListener('click', function (e) {
     e.stopPropagation();
     notifPopup.classList.toggle('show');
   });
 
   // Close dropdowns when clicking outside
-  document.addEventListener('click', function() {
+  document.addEventListener('click', function () {
     dropdown.classList.remove('show');
     notifPopup.classList.remove('show');
   });
 
   // Search bar functionality
-  document.getElementById('searchForm').addEventListener('submit', function(e){
+  document.getElementById('searchForm').addEventListener('submit', function (e) {
     e.preventDefault();
     const val = document.getElementById('searchInput').value.trim();
-    if(val){
+    if (val) {
       alert('Search: ' + val);
     }
   });
 
   // Responsive: close dropdowns/popups on resize
-  window.addEventListener('resize', function() {
+  window.addEventListener('resize', function () {
     if (window.innerWidth > 992) {
       dropdown.classList.remove('show');
       notifPopup.classList.remove('show');
     }
   });
-  
+
   // Show/hide mobile menu toggle based on screen size
   function checkMobileMenu() {
     if (window.innerWidth <= 992) {
@@ -126,10 +126,10 @@ document.addEventListener('DOMContentLoaded', function() {
       sidebarOverlay.classList.remove('show');
     }
   }
-  
+
   // Initial check
   checkMobileMenu();
-  
+
   // Check on resize
   window.addEventListener('resize', checkMobileMenu);
 });

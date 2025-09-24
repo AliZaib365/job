@@ -5101,7 +5101,7 @@ textarea.company-form-control {
   border-radius: 18px;
   max-width: 500px;
   margin: 80px auto;
-  padding: 34px 28px;
+  padding: 70px 35px;
   position: relative;
   box-shadow: 0 16px 32px rgba(59, 130, 246, 0.15);
   animation: company-popInModal .7s;
@@ -5118,7 +5118,7 @@ textarea.company-form-control {
 .company-edit-modal-content input,
 .company-edit-modal-content textarea {
   width: 100%;
-  font-size: 1rem;
+  font-size: 12px;
   padding: 9px 12px;
   margin-bottom: 13px;
   border: 2px solid #e5e7eb;
